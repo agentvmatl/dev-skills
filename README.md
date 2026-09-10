@@ -57,3 +57,59 @@ npx skills update -p
 ```
 
 保留安装生成的 `skills-lock.json`，以便 CLI 追踪来源。项目规则更新时先修改本仓库的源文件，再通过安装或更新同步到使用方。
+
+## Superpowers
+
+`superpowers/` 收录 13 个开发流程 Skill，覆盖需求设计、实施计划、任务执行、工作区隔离、调试、测试、代码评审与完成验证。
+
+本组保留已调整的调用边界及评审、验证去重规则：8 个 Skill 通过 `agents/openai.yaml` 禁止 Codex 隐式调用，5 个允许按描述匹配隐式调用。安装时需保留完整目录及策略文件；可使用 `$skill-name` 显式调用，例如 `$brainstorming`。
+
+### 安装
+
+先进入目标 codebase，再执行命令。不带 `-g` 为项目级安装；Codex 使用的文件位于目标项目 `.agents/skills/<skill-name>/`。以下 GitHub 命令使用 `develop` 分支的 `superpowers/` 目录，需该目录已推送到远端。
+
+查看可安装的 Superpowers Skills：
+
+```bash
+npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --list
+```
+
+安装整组 Superpowers Skills：
+
+```bash
+npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill '*' --agent codex -y
+```
+
+按需安装单个 Skill：
+
+| Skill | Codex 调用策略 | 简要作用 | 安装命令 |
+| --- | --- | --- | --- |
+| [using-superpowers](superpowers/using-superpowers/SKILL.md) | 仅显式 | 指导 Skill 的发现、选择与调用流程。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill using-superpowers --agent codex -y` |
+| [brainstorming](superpowers/brainstorming/SKILL.md) | 仅显式 | 澄清需求、比较方案并形成实施前的设计。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill brainstorming --agent codex -y` |
+| [writing-plans](superpowers/writing-plans/SKILL.md) | 仅显式 | 将已明确的需求或设计拆分为可执行、可验证的实施计划。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill writing-plans --agent codex -y` |
+| [executing-plans](superpowers/executing-plans/SKILL.md) | 仅显式 | 按既定计划执行任务，并在检查点汇报进展。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill executing-plans --agent codex -y` |
+| [subagent-driven-development](superpowers/subagent-driven-development/SKILL.md) | 仅显式 | 通过子代理实施任务，组织任务级和整体代码评审。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill subagent-driven-development --agent codex -y` |
+| [using-git-worktrees](superpowers/using-git-worktrees/SKILL.md) | 仅显式 | 为开发任务创建或复用隔离工作区。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill using-git-worktrees --agent codex -y` |
+| [finishing-a-development-branch](superpowers/finishing-a-development-branch/SKILL.md) | 仅显式 | 在实现和验证完成后处理分支集成与工作区收尾。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill finishing-a-development-branch --agent codex -y` |
+| [dispatching-parallel-agents](superpowers/dispatching-parallel-agents/SKILL.md) | 仅显式 | 并行分派无共享状态或先后依赖的独立任务。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill dispatching-parallel-agents --agent codex -y` |
+| [systematic-debugging](superpowers/systematic-debugging/SKILL.md) | 允许隐式 | 定位未解决的软件缺陷与异常根因，排除预期 TDD 失败及已有领域诊断流程。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill systematic-debugging --agent codex -y` |
+| [test-driven-development](superpowers/test-driven-development/SKILL.md) | 允许隐式 | 对范围内的生产代码变更执行测试先行，排除非代码工作及已有等价测试流程。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill test-driven-development --agent codex -y` |
+| [requesting-code-review](superpowers/requesting-code-review/SKILL.md) | 允许隐式 | 为非琐碎代码变更组织一次独立评审，复用同一未变化 diff 的等价评审。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill requesting-code-review --agent codex -y` |
+| [receiving-code-review](superpowers/receiving-code-review/SKILL.md) | 允许隐式 | 核验可执行的代码或 PR 评审反馈，再决定如何修改。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill receiving-code-review --agent codex -y` |
+| [verification-before-completion](superpowers/verification-before-completion/SKILL.md) | 允许隐式 | 在最终完成或正确性声明前检查证据，允许复用范围匹配且未过时的验证结果。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/superpowers --skill verification-before-completion --agent codex -y` |
+
+部分 Skill 会引用同组其他 Skill；需要完整开发流程时可安装整组。
+
+### 更新
+
+在安装过 Skills 的目标 codebase 中执行：
+
+```bash
+# 更新指定 Skill
+npx skills update systematic-debugging -p
+
+# 更新当前项目安装的全部 Skills
+npx skills update -p
+```
+
+保留安装生成的 `skills-lock.json`，以便 CLI 追踪来源。后续在本仓库维护 Skill 正文、辅助资源及调用策略，再同步到使用方。
