@@ -122,43 +122,37 @@ Skill 名称保留原名，均允许按明确范围隐式匹配；`zod-4` 按需
 
 ### 安装
 
-进入 Helix 的实际 codebase 后执行。命令不带 `-g`，仅安装到该项目的 `.agents/skills/<skill-name>/`；不要将项目专属版本安装到全局。以下命令依赖本目录已推送到 GitHub 的 `develop` 分支。
+进入 Helix 的实际 codebase 后执行。命令不带 `-g`，仅安装到该项目的 `.agents/skills/<skill-name>/`；不要将项目专属版本安装到全局。本组以固定标签 `frontend-helix-mng-v1.1.1` 分发；已发布标签不移动、不复用。`dev-skills/frontend-helix-mng/` 是唯一编辑源，Helix 将批准版本的安装副本和 `skills-lock.json` 一起纳入 Git。已有副本随 clone/checkout 获取，日常开发无需重新安装。
 
 ```bash
 # 查看本组 Skills
-npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --list
+npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --list
 
 # 安装整组
-npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill '*' --agent codex -y
+npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill '*' --agent codex --copy -y
 ```
 
 | Skill | 优先级 | 简要作用 | 单项安装命令 |
 | --- | --- | --- | --- |
-| [react-19](frontend-helix-mng/react-19/SKILL.md) | 常规 | 指导 Helix 的 React 19、Compiler、ref、Effect 和异步 UI 实现。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill react-19 --agent codex -y` |
-| [typescript](frontend-helix-mng/typescript/SKILL.md) | 常规 | 约束领域类型、未知输入收窄及模块间类型边界。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill typescript --agent codex -y` |
-| [react-router](frontend-helix-mng/react-router/SKILL.md) | 高 | 维护 Data Router、无租户标识的页面 URL、组合身份及已批准的认证导航合同。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill react-router --agent codex -y` |
-| [zustand-5](frontend-helix-mng/zustand-5/SKILL.md) | 高 | 规范同步 Store、selector、标签页组合身份隔离及异步操作归属。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill zustand-5 --agent codex -y` |
-| [i18next](frontend-helix-mng/i18next/SKILL.md) | 高 | 维护双语资源、命名空间、语言切换和可访问文案。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill i18next --agent codex -y` |
-| [shadcn-radix](frontend-helix-mng/shadcn-radix/SKILL.md) | 高 | 复用 design/shadcn 组件，保持 canonical UI 和交互行为。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill shadcn-radix --agent codex -y` |
-| [tailwind-4](frontend-helix-mng/tailwind-4/SKILL.md) | 高 | 按 DESIGN.md 记录的固定设计源及采用范围实现样式、字号与响应式布局。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill tailwind-4 --agent codex -y` |
-| [unit-testing](frontend-helix-mng/unit-testing/SKILL.md) | 高 | 指导根级 test/ 下的 Vitest 测试，并提供组件测试基础设施建设方案。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill unit-testing --agent codex -y` |
-| [tooling](frontend-helix-mng/tooling/SKILL.md) | 常规 | 选择应用与测试类型检查、quality 及定向验证，明确打包副作用。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill tooling --agent codex -y` |
-| [zod-4](frontend-helix-mng/zod-4/SKILL.md) | 低／按需 | 维护实际 Schema 与 API 边界校验，保留独立接口类型及既有错误、未知字段策略。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/develop/frontend-helix-mng --skill zod-4 --agent codex -y` |
+| [react-19](frontend-helix-mng/react-19/SKILL.md) | 常规 | 指导 Helix 的 React 19、Compiler、ref、Effect 和异步 UI 实现。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill react-19 --agent codex --copy -y` |
+| [typescript](frontend-helix-mng/typescript/SKILL.md) | 常规 | 约束领域类型、未知输入收窄及模块间类型边界。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill typescript --agent codex --copy -y` |
+| [react-router](frontend-helix-mng/react-router/SKILL.md) | 高 | 维护 Data Router、无租户标识的页面 URL、组合身份及已批准的认证导航合同。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill react-router --agent codex --copy -y` |
+| [zustand-5](frontend-helix-mng/zustand-5/SKILL.md) | 高 | 规范同步 Store、selector、标签页组合身份隔离及异步操作归属。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill zustand-5 --agent codex --copy -y` |
+| [i18next](frontend-helix-mng/i18next/SKILL.md) | 高 | 维护双语资源、命名空间、语言切换和可访问文案。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill i18next --agent codex --copy -y` |
+| [shadcn-radix](frontend-helix-mng/shadcn-radix/SKILL.md) | 高 | 复用 design/shadcn 组件，保持 canonical UI 和交互行为。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill shadcn-radix --agent codex --copy -y` |
+| [tailwind-4](frontend-helix-mng/tailwind-4/SKILL.md) | 高 | 按 DESIGN.md 记录的固定设计源及采用范围实现样式、字号与响应式布局。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill tailwind-4 --agent codex --copy -y` |
+| [unit-testing](frontend-helix-mng/unit-testing/SKILL.md) | 高 | 指导根级 test/ 下的 Vitest 测试，并提供组件测试基础设施建设方案。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill unit-testing --agent codex --copy -y` |
+| [tooling](frontend-helix-mng/tooling/SKILL.md) | 常规 | 选择应用与测试类型检查、quality 及定向验证，明确打包副作用。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill tooling --agent codex --copy -y` |
+| [zod-4](frontend-helix-mng/zod-4/SKILL.md) | 低／按需 | 维护实际 Schema 与 API 边界校验，保留独立接口类型及既有错误、未知字段策略。 | `npx skills add https://github.com/agentvmatl/dev-skills/tree/frontend-helix-mng-v1.1.1/frontend-helix-mng --skill zod-4 --agent codex --copy -y` |
 
 本组与 `frontend-rbc-mng/` 存在同名 Skill。安装时明确指定本分类目录，不从仓库根目录混合发现或把两套同名版本安装到同一个项目。安装前核对已有同名文件和全局来源；项目与全局同名 Skill 可能同时被发现，不能依赖自动覆盖选择正确版本。
 
 ### 更新与测试前提
 
-保留目标项目的 `skills-lock.json`，核对每项 `skillPath` 指向 `frontend-helix-mng/<skill-name>/SKILL.md`，分支为 `develop`。在目标 codebase 更新：
+目标项目同时跟踪 `.agents/skills/` 内批准的 10 个 Skill、相关 references 和 `skills-lock.json`。锁文件中每项的 `source` 为 `agentvmatl/dev-skills`，`skillPath` 为 `frontend-helix-mng/<skill-name>/SKILL.md`，`ref` 为 `frontend-helix-mng-v1.1.1`；`computedHash` 是 Skill 目录内容摘要，不是 Git commit。目标项目的维护文档另行记录标签对应的完整源提交。
 
-```bash
-# 更新本项目的指定 Skill
-npx skills update react-router -p
+修改先回到本仓库完成并验证，再发布新的固定标签；不要直接编辑 Helix 安装副本。升级时，将上述明确分类 URL 中的标签换成经过审查的新标签，重新运行 `add`，核对安装内容、来源、目录摘要以及受影响项目约束，将安装副本、锁文件和版本说明一并提交。不要从仓库根目录混装同名 Skill。
 
-# 更新本项目安装的全部 Skills
-npx skills update -p
-```
-
-若旧锁文件未记录正确的来源目录，先使用上面的明确分类 URL 重新安装对应 Skill。更新后核对实际来源，避免混入其他项目版本。
+`npx skills update -p` 沿锁文件中的固定 `ref` 检查，不会自动升级到新标签，不作为跨版本升级命令。新 clone 或从包含分发提交的分支创建的工作树会直接取得副本；现有工作树按任务与分支合同判断是否引入该提交，不批量覆盖，不使用指向可变源目录的共享软链接。
 
 安装 `unit-testing` 不会安装 React Testing Library、user-event、jsdom 或测试配置。当前适配包含[组件测试建设方案](frontend-helix-mng/unit-testing/references/component-testing.md)，基础设施实施需另行完成；现有测试沿用 Vitest 及根级单数 `test/` 布局，测试专用 helper/fixture 同样放在 `test/`；类型检查分别使用 `pnpm type-check` 和 `pnpm type-check:test`。

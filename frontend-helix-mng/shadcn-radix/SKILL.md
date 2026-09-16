@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for selecting or composing design/shadcn p
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.1'
+  version: '1.1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -16,7 +16,7 @@ Paths refer to the target codebase. Before UI implementation, read the relevant 
 
 Search the owning module first, then an approved shared component and `src/design/shadcn`. Use composition or a module-local wrapper when a change serves one page; inspect consumers before changing a shared primitive contract.
 
-- Primitives are mixed: Radix, Base UI combobox, and Vaul drawer. Read the actual component's props and implementation.
+- Primitives are mixed: Radix, Base UI combobox, and Vaul drawer. Read each installed component's props and implementation; generic shadcn guidance supplies API/CLI reference, while Helix's adopted components, forms, notification entry and design sources define the integration contract.
 - Do not generalize Radix `asChild` to Base UI; its composition may use `render`, Portal and Positioner.
 - Use `cn` from `@/shared/lib/utils` for conditional/conflicting classes. Reuse existing Lucide icons, tokens and `src/design/notification`.
 - Follow module public interfaces. Do not invent top-level component directories or import sibling module internals to reuse UI.

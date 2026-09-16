@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for Vitest unit, Store, Hook, and componen
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.1'
+  version: '1.1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -16,7 +16,7 @@ Paths refer to the target codebase. Read `AGENTS.md`, `package.json`, test confi
 
 The recorded baseline uses Vitest 4 and `pnpm test` runs `vitest run`, not watch mode. Tests live under root `test/`, as defined by `test/README.md`. Recheck these facts as the project evolves.
 
-React Testing Library, user-event and jsdom are planned for component coverage, but were not declared at adaptation time. No shared component-test setup was present. Do not write as though installation of this Skill installed those dependencies or configuration.
+Before component testing, check the current dependencies and DOM test setup. Reuse compatible infrastructure and identify missing prerequisites before making changes. Do not write as though installation of this Skill installed those dependencies or configuration.
 
 For the first component-test infrastructure task, read [component-testing.md](references/component-testing.md). Establish the approved prerequisites before claiming component execution works. Missing DOM infrastructure does not prevent running existing pure logic/Store tests; report which component checks remain unavailable.
 
