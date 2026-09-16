@@ -10,11 +10,11 @@ Select compatible versions against the installed React/Vitest and actual support
 
 ## Configuration approach
 
-Prefer a dedicated `vitest.config.ts` if it avoids application build-plugin side effects. Preserve the `@` alias, required TSX/React transforms and discovery of existing tests. Do not blindly import the full release config, or drop required transforms simply to make tests run.
+Inspect the existing `vitest.config.ts`, which merges the Vite configuration and discovers tests under `test/`. Extend that setup for the approved component-test scope rather than creating a competing test entry. Preserve the `@` alias, required TSX/React transforms and existing test discovery. Assess build-plugin side effects when changing the merge; do not remove required transforms simply to make tests run.
 
 Keep Node as the default for logic/Store tests. DOM-dependent tests can use the per-file `// @vitest-environment jsdom` directive. A `.test.tsx` suffix alone does not select jsdom. Separate projects are optional only if the suite later needs distinct setup at scale.
 
-Keep test cases beside source. Shared helpers may use `test/`; proposed names such as `test/setup.ts` or `test/render.tsx` are not existing project contracts. Include added configuration/helpers in an effective type-check boundary without weakening app checks.
+Keep test cases and test-only helpers/fixtures under root `test/`, following `test/README.md`. Proposed DOM helpers such as `test/setup.ts` or `test/render.tsx` still require checking for existing equivalents. Production source must not import them. Use `pnpm type-check:test` for test TypeScript/helpers and verify that any changed test configuration is covered by an effective type-check boundary; do not weaken app checks.
 
 ## Setup and boundaries
 
@@ -32,7 +32,7 @@ Keep test cases beside source. Shared helpers may use `test/`; proposed names su
 2. A real component test covers an accessible user interaction and its visible outcome, not just mounting a synthetic component.
 3. An affected asynchronous interaction proves a meaningful failure/recovery or stale-result behavior when applicable.
 4. A deliberate local regression in the tested behavior makes its test fail; restore the behavior and verify the pass.
-5. Run relevant app/node/test-config type checks and lint. Inspect the applicable AGENTS requirements for shared infrastructure, including the release-build requirement and ZIP side effects.
+5. Run `pnpm type-check`, `pnpm type-check:test`, relevant configuration type checks and lint for the infrastructure change. Inspect the applicable AGENTS requirements for shared infrastructure, including the release-build requirement and ZIP side effects. These are infrastructure implementation checks, not a requirement to run the application build for a Skill-document edit.
 
 Record the actual commands/results and any missing browser verification. jsdom interaction tests do not prove layout, portal positioning or the complete browser workflow.
 

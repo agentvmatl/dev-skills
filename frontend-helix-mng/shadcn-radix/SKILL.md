@@ -4,13 +4,13 @@ description: Use in helix-terminal-fe for selecting or composing design/shadcn p
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
 # UI primitives in Helix
 
-Paths refer to the target codebase. Before UI implementation, read the relevant approved PRD and use `docs/helix-storybook/storybooks/INDEX.md` to locate the canonical design. `DESIGN.md` and AGENTS define the design and module boundaries.
+Paths refer to the target codebase. Before UI implementation, read the relevant approved PRD and use `docs/helix-storybook/storybooks/INDEX.md` to locate canonical examples. `DESIGN.md` records the fixed design source, frontend adoption scope and engineering mappings; the referenced design source owns same-category design definitions. Distinguish approved design, adopted implementation and frozen examples. Do not silently take the newest upstream design or treat a known example mismatch as an approved exception. AGENTS defines module boundaries.
 
 ## Choose a component
 

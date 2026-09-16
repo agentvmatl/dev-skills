@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for product copy, translation resources, l
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -34,6 +34,6 @@ Presentation belongs at the UI boundary. Stores and API modules expose data or s
 
 ## Verification
 
-Use `src/shared/locales/index.test.ts` when changing registration or fallback behavior. Check both languages, placeholders, long copy and accessible labels for touched UI. Test the Shell language flow when changing persistence; do not require a language-switch test for every unrelated logic change.
+Use `test/shared/locales/index.test.ts` when changing registration or fallback behavior. Check both languages, placeholders, long copy and accessible labels for touched UI. Test the Shell language flow when changing persistence; do not require a language-switch test for every unrelated logic change.
 
 Share localization checks with the page's existing interaction/visual pass instead of creating a second full UI verification workflow.

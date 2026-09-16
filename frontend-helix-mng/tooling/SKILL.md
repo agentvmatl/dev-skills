@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for Vite configuration, environment/asset 
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -24,24 +24,26 @@ The app uses Vite 6, TypeScript 5.8, pnpm 10 and Node 22 or newer as constrained
 
 ## Effective verification
 
-`tsconfig.json` has references and an empty `files` list. While `pnpm type-check` still runs plain `tsc --noEmit`, it is not sufficient evidence for those referenced projects.
+Check `package.json` and the invoked scripts before selecting evidence. `pnpm type-check` runs `scripts/type-check.js` for app/node, rejects zero-root checks and reports actual input counts. `pnpm type-check:test` checks test TypeScript separately through `tsconfig.test.json`; app checks do not establish test type coverage. A nonempty input set still does not prove every relevant file is included.
 
 | Change | Checks required by the current project contract |
 | --- | --- |
-| TypeScript, Store or business logic | Applicable app/node type check, `pnpm lint`, relevant tests |
+| TypeScript, Store or business logic | `pnpm type-check`, applicable `pnpm type-check:test`, `pnpm lint`, relevant tests |
 | UI interaction | Source checks plus necessary browser interaction/visual evidence; include code checks for TS/TSX changes |
-| Routing, startup or shared infrastructure | Both app/node type checks, lint, relevant tests, `pnpm build:prod` |
+| Routing, startup or shared infrastructure | `pnpm type-check` (app/node), applicable test type check, lint, relevant tests, `pnpm build:prod` |
 | API, upload or SSE | Relevant code checks and failure, cancellation, retry and identity-switch behavior |
 | Documentation | Paths/versions, Markdown and `git diff --check` |
 
 ```bash
-pnpm exec tsc -p tsconfig.app.json --noEmit --incremental false
-pnpm exec tsc -p tsconfig.node.json --noEmit --incremental false
+pnpm type-check
+pnpm type-check:test
 pnpm lint
 pnpm test
 ```
 
-`pnpm test` is a single run. Filter it by the affected file/directory where appropriate. Check current include/exclude boundaries; a successful command proves only the files it actually covers. Do not report a bundler pass as type checking.
+`pnpm test` is a single run and discovers tests under root `test/`; filter by the affected path, for example `pnpm test test/app/routes/routeMeta.test.ts`. See `test/README.md` for placement and helper boundaries. For focused diagnosis, use the relevant `tsc -p tsconfig.app.json` or `tsc -p tsconfig.node.json` command with `--noEmit --incremental false`; do not substitute bare root `tsc --noEmit` for the unified entry. Check current include/exclude boundaries; a successful command proves only the files it actually covers. Do not report a bundler pass as type checking.
+
+`pnpm quality` currently runs app/node type checking, test type checking, lint, all tests, architecture and document checks in sequence. It does not run a build/ZIP or auto-fix files. Use it when that aggregate scope is required; a documentation-only Skill change needs format, references, contract consistency and diff checks, not every application check. Reuse fresh equal-scope evidence for unchanged relevant state.
 
 ## Build outputs
 

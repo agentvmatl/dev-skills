@@ -1,16 +1,16 @@
 ---
 name: tailwind-4
-description: Use in helix-terminal-fe for Tailwind CSS 4 styling, semantic tokens, typography roles, responsive layout, and theme behavior. Follow DESIGN.md and the existing design/styles sources.
+description: Use in helix-terminal-fe for Tailwind CSS 4 styling, semantic tokens, typography roles, responsive layout, and theme behavior. Follow the design adoption scope recorded in DESIGN.md and the existing design/styles sources.
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
 # Tailwind CSS 4 in Helix
 
-Paths refer to the target codebase. Follow `AGENTS.md`, `DESIGN.md` and the relevant canonical Storybook rather than importing another project's layout conventions.
+Paths refer to the target codebase. Read `AGENTS.md` and `DESIGN.md` for the fixed design source, adopted frontend scope and engineering mappings, then the relevant canonical example. The referenced design source owns same-category definitions; local mappings and frozen examples do not independently approve conflicting values. Do not silently adopt a newer source revision.
 
 ## Theme sources
 
@@ -29,7 +29,7 @@ Reuse a defined token before adding one. A feature-level styling task does not a
 
 ## Typography and layout
 
-Choose a text role from the active Typography contract in `DESIGN.md`, and respect AGENTS' authority for unresolved typography questions. Keep role decisions scoped to touched components; do not turn a page task into a global typography migration.
+Use the Typography roles and applicability recorded by `DESIGN.md` and AGENTS. Respect its distinction between existing engineering conventions and completed source alignment; color acceptance does not prove typography or geometry alignment. Record conflicts for the approved scope rather than expanding a page task into a global design migration.
 
 Inspect the root-font breakpoints in `globals.css` and the existing PostCSS conversion before changing responsive sizing. Do not introduce another project's route-responsive-rem flags or invent route-specific opt-outs.
 

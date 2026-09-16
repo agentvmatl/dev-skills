@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for Vitest unit, Store, Hook, and componen
 license: Apache-2.0
 metadata:
   author: m2
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -14,7 +14,7 @@ Paths refer to the target codebase. Read `AGENTS.md`, `package.json`, test confi
 
 ## Existing baseline and component prerequisites
 
-The recorded baseline uses Vitest 4 and `pnpm test` runs `vitest run`, not watch mode. Existing tests are colocated under `src`. Recheck these facts as the project evolves.
+The recorded baseline uses Vitest 4 and `pnpm test` runs `vitest run`, not watch mode. Tests live under root `test/`, as defined by `test/README.md`. Recheck these facts as the project evolves.
 
 React Testing Library, user-event and jsdom are planned for component coverage, but were not declared at adaptation time. No shared component-test setup was present. Do not write as though installation of this Skill installed those dependencies or configuration.
 
@@ -22,7 +22,7 @@ For the first component-test infrastructure task, read [component-testing.md](re
 
 ## Placement and environment
 
-Put new `.test.ts` / `.test.tsx` files beside the source they cover, consistent with existing route, locale and Store tests. Do not migrate these files to a mirrored `test/` tree. A future shared setup/helper may live under `test/` without moving test cases there.
+Put `.test.ts`, `.test.tsx` and `.test.js` files under root `test/`, grouped by the tested domain according to `test/README.md`. Keep test-only helpers and fixtures there too; do not add tests beside production source or under root `tests/`. Import production code through `@/` and test helpers through relative paths. Production source must not import `test/`. `src/api/mocks/` is runtime mock infrastructure, not test-only support to relocate.
 
 Keep pure logic and Store tests in Node. After jsdom is available, select it for components and Hooks requiring a DOM; do not switch every test to a browser-like environment just to satisfy one component.
 
@@ -43,11 +43,11 @@ Do not assert implementation-only state or replace the behavior being tested wit
 ## Commands and evidence
 
 ```bash
-pnpm test src/modules/workbench/model/workbench.store.test.ts
-pnpm test src/app/routes/routeMeta.test.ts
+pnpm test test/modules/workbench/model/workbench.store.test.ts
+pnpm test test/app/routes/routeMeta.test.ts
 pnpm test
 ```
 
-Run the narrowest relevant test first. Inspect current scripts before using watch, coverage or UI commands; do not invent missing scripts. Use the app/node type and lint checks required by AGENTS for the change.
+Run the narrowest relevant test first. Inspect current scripts before using watch, coverage or UI commands; do not invent missing scripts. Use `pnpm type-check` for app/node and `pnpm type-check:test` for test TypeScript, plus the lint checks required by AGENTS. JavaScript tests remain covered by lint and Vitest; passing the app check does not establish test type coverage.
 
 Reusing a passing run requires unchanged relevant state and matching scope. If the test-first workflow already proved RED/GREEN for the same behavior, reuse that evidence rather than enforcing a second cycle.

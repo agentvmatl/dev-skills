@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for React 19 components, refs, Effects, Co
 license: Apache-2.0
 metadata:
   author: MNG-FE
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -41,6 +41,6 @@ Reuse the existing API, Hook and Controller flow. Stores perform synchronous upd
 
 ## Delivery
 
-Use `src/shared/locales` for product copy and semantic accessible labels. For UI work, follow the approved PRD, canonical Storybook and `DESIGN.md`; React examples do not authorize hardcoded copy or page-local design systems.
+Use `src/shared/locales` for product copy and semantic accessible labels. For UI work, follow the approved PRD and use `DESIGN.md` to identify the fixed design source, adopted frontend scope and engineering mappings. Read the relevant canonical Storybook with its recorded adoption status; frozen examples or accepted color changes do not establish whole-design alignment or permission to adopt the latest upstream design. React examples do not authorize hardcoded copy or page-local design systems.
 
 Run the checks required by the target `AGENTS.md` once for the affected change. Share existing test/type/lint evidence with other applicable Skills instead of rerunning it merely because another Skill was loaded.

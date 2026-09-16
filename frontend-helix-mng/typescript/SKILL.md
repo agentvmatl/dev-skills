@@ -4,7 +4,7 @@ description: Use in helix-terminal-fe for TypeScript 5.8 domain contracts, unkno
 license: Apache-2.0
 metadata:
   author: MNG-FE
-  version: '1.0'
+  version: '1.1'
   target_project: helix-terminal-fe
 ---
 
@@ -42,6 +42,6 @@ New or changed raw input enters as `unknown`: parsed storage/JSON, SSE payloads,
 
 ## Verification
 
-Keep new tests beside the affected source following the existing `.test.ts` / `.test.tsx` layout. Test public outcomes and relevant invalid input, not type aliases in isolation.
+Keep tests and test-only helpers/fixtures under root `test/`, following `test/README.md`; production source must not import them. Test public outcomes and relevant invalid input, not type aliases in isolation.
 
-Use the effective app/node type checks in AGENTS, not `pnpm type-check` alone while it still targets the root references-only configuration. Reuse equivalent checks already run for the same unchanged diff.
+Use `pnpm type-check` for app/node and `pnpm type-check:test` for test TypeScript, according to current scripts and AGENTS. Direct `tsc -p` commands may help diagnose a specific project; bare root `tsc --noEmit` is not a replacement for the unified entry. Reuse equivalent checks already run for the same unchanged diff.
