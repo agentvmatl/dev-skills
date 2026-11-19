@@ -1,5 +1,6 @@
 ---
 name: using-git-worktrees
+disable-model-invocation: true
 description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback
 ---
 
@@ -38,11 +39,7 @@ Report with branch state:
 
 **If `GIT_DIR == GIT_COMMON` (or in a submodule):** You are in a normal repo checkout.
 
-Has the user already indicated their worktree preference in your instructions? If not, ask for consent before creating a worktree:
-
-> "Would you like me to set up an isolated worktree? It protects your current branch from changes."
-
-Honor any existing declared preference without asking. If the user declines consent, work in place and skip to Step 2.
+Continue in the current authorized checkout by default. Create or switch worktrees only when the user explicitly requests it; reuse the requested existing checkout when available. For work in place, proceed to Step 2.
 
 ## Step 1: Create Isolated Workspace
 

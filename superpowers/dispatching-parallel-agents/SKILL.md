@@ -1,11 +1,14 @@
 ---
 name: dispatching-parallel-agents
+disable-model-invocation: true
 description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
 ---
 
 # Dispatching Parallel Agents
 
 ## Overview
+
+Use this entry only on explicit request. Verify that delegation is authorized for the selected scope and that each worker has an independent problem or disjoint write boundary before dispatch.
 
 You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
 
